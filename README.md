@@ -1,5 +1,10 @@
 # 🛡️ Ironsight — Autonomous AI Security Operations Center & Threat Intelligence
 
+## Dashboard deployment
+
+Build the dashboard image from the repository root with `docker build -f frontend/Dockerfile -t ironsight-dashboard .`. The runtime serves a standalone Next.js build as a non-root user. Compose binds published ports to loopback. Restrict access to authenticated operators through a TLS reverse proxy. CI starts the dashboard in an isolated container without external integrations or workers. The full Compose stack is for development and still needs separate operational review.
+
+
 [![Next.js](https://img.shields.io/badge/Frontend-Next.js%2015-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![Groq AI](https://img.shields.io/badge/AI-Groq%20LLM-orange?style=for-the-badge)](https://groq.com/)

@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!frontend/
+!frontend/**
+frontend/node_modules
+frontend/.next
+frontend/.env*
+frontend/**/*.pem
+frontend/**/*.key

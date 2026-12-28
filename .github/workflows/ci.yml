@@ -42,3 +42,11 @@ jobs:
       run: npm run build
       env:
         NEXT_TELEMETRY_DISABLED: "1"
+    - name: Verify standalone dashboard image without starting workers
+      run: |
+        docker build -f frontend/Dockerfile -t dashboard-check .
+        docker run -d --name ui-check --network none --cap-drop ALL dashboard-check
+        docker exec ui-check node -e "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>{if(r.status>=400) process.exit(1)})" || {
+          sleep 5
+          docker exec ui-check node -e "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>{if(r.status>=400) process.exit(1)})"
+        }
