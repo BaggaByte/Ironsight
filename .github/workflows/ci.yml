@@ -45,8 +45,12 @@ jobs:
     - name: Verify standalone dashboard image without starting workers
       run: |
         docker build -f frontend/Dockerfile -t dashboard-check .
-        docker run -d --name ui-check --network none --cap-drop ALL dashboard-check
+        docker run -d --name ui-check --network none --cap-drop ALL --read-only --tmpfs /tmp -e HOSTNAME=127.0.0.1 dashboard-check
         docker exec ui-check node -e "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>{if(r.status>=400) process.exit(1)})" || {
           sleep 5
           docker exec ui-check node -e "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>{if(r.status>=400) process.exit(1)})"
         }
+    - name: Require a client certificate and reject write requests
+      run: bash deploy/dashboard/verify.sh
+    - if: failure()
+      run: docker logs --tail 20 operator-gateway

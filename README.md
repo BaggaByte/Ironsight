@@ -1,5 +1,11 @@
 # 🛡️ Ironsight — Autonomous AI Security Operations Center & Threat Intelligence
 
+## Read-only dashboard with mutual TLS
+
+For a single host use docker compose -f compose.dashboard.yaml up --build --wait with DASHBOARD_TLS_DIR pointing to an external directory containing server.crt, server.key and operators.crt. Only mount the server certificate chain, server key and dedicated operator CA certificate. Allow UID 101 to read them and keep all CA and client private keys off the server. Connect to the certificate hostname on loopback port 8443 with an approved client certificate. Rotate credentials and restart the gateway after changes. Use short-lived client certificates. The gateway accepts all valid clients of that CA and does not check revocation lists.
+
+The gateway permits GET and HEAD only. No workers, data services or privileged collectors are launched. The development stack is separate.
+
 ## Dashboard deployment
 
 Build the dashboard image from the repository root with `docker build -f frontend/Dockerfile -t ironsight-dashboard .`. The runtime serves a standalone Next.js build as a non-root user. Compose binds published ports to loopback. Restrict access to authenticated operators through a TLS reverse proxy. CI starts the dashboard in an isolated container without external integrations or workers. The full Compose stack is for development and still needs separate operational review.
